@@ -62,18 +62,30 @@ export const MOCK_CHART_EVOLUTION: ChartData[] = [
   { time: '10h', value: 29.85 },
   { time: '11h', value: 5 },
 ];
+export interface Merchant {
+  id: string;
+  name: string;
+  status: 'active' | 'pending' | 'suspended';
+  volume: number;
+  transactions: number;
+  email: string;
+}
 
-export const MOCK_TRANSACTIONS: Transaction[] = [
-  {
-    id: 'tx_938102',
-    status: 'completed',
-    amount: 1250.00,
-    currency: 'USD',
-    customer: 'Alex Rivera',
-    email: 'alex@example.com',
-    date: '2024-03-24 14:20',
-    method: 'card',
-  },
-  // ... rest of transactions will be simplified or kept
+export const MOCK_MERCHANTS: Merchant[] = [
+  { id: 'm_001', name: 'Digital Nexus', status: 'active', volume: 450000.00, transactions: 1200, email: 'billing@nexus.com' },
+  { id: 'm_002', name: 'Cloud Stratos', status: 'active', volume: 125000.50, transactions: 450, email: 'ops@stratos.io' },
+  { id: 'm_003', name: 'Neo Store', status: 'pending', volume: 0, transactions: 0, email: 'contact@neostore.br' },
+  { id: 'm_004', name: 'Viper Retail', status: 'active', volume: 89000.00, transactions: 310, email: 'admin@viper.com' },
+  { id: 'm_005', name: 'Old Guard Inc', status: 'suspended', volume: 12000.00, transactions: 45, email: 'security@oldguard.com' },
+];
+
+export const MOCK_ADMIN_EVOLUTION: ChartData[] = [
+  { time: '00h', value: 4500 },
+  { time: '04h', value: 8900 },
+  { time: '08h', value: 15600 },
+  { time: '12h', value: 42000 },
+  { time: '16h', value: 68000 },
+  { time: '20h', value: 85000 },
+  { time: '24h', value: 112000 },
 ];
 

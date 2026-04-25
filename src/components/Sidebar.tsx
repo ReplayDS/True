@@ -4,18 +4,18 @@
  */
 
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { 
   LayoutDashboard, 
-  Wallet, 
-  ShoppingBag, 
-  Trophy, 
-  Users, 
-  Zap, 
-  Settings, 
-  HelpCircle,
+  CreditCard,
+  ShoppingBag,
+  Link,
+  Trophy,
+  Zap,
+  Code,
+  LayoutGrid,
   ChevronRight,
   LogOut,
-  Maximize2,
   Menu,
   X
 } from 'lucide-react';
@@ -27,26 +27,21 @@ interface SidebarProps {
 
 const SECTIONS = [
   {
-    title: null,
+    title: 'Menus',
     items: [
-      { id: 'overview', icon: LayoutDashboard, label: 'Dashboard' },
-      { id: 'wallet', icon: Wallet, label: 'Carteira' },
-      { id: 'sales', icon: ShoppingBag, label: 'Vendas' },
+      { id: 'overview', icon: LayoutDashboard, label: 'Inicio' },
+      { id: 'finance', icon: CreditCard, label: 'Financeiro', expandable: true },
+      { id: 'checkout', icon: ShoppingBag, label: 'Checkout', tag: 'NOVO' },
+      { id: 'payment-link', icon: Link, label: 'Link de pagamento' },
+      { id: 'awards', icon: Trophy, label: 'Sync Awards' },
+      { id: 'scale', icon: Zap, label: 'Sync Scale', liveTag: 'AO VIVO' },
     ]
   },
   {
-    title: 'CONQUISTAS',
+    title: 'Developer',
     items: [
-      { id: 'achievements', icon: Trophy, label: 'Conquistas', expandable: true },
-      { id: 'affiliate', icon: Users, label: 'Afiliado' },
-      { id: 'integrations', icon: Zap, label: 'Integrações' },
-    ]
-  },
-  {
-    title: null,
-    items: [
-      { id: 'settings', icon: Settings, label: 'Configurações' },
-      { id: 'support', icon: HelpCircle, label: 'Suporte' },
+      { id: 'api', icon: Code, label: 'API' },
+      { id: 'apps', icon: LayoutGrid, label: 'Central de Apps' },
     ]
   }
 ];
@@ -58,7 +53,7 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="lg:hidden fixed top-6 left-6 z-[60] p-3 bg-viper-surface border border-viper-border rounded-2xl text-white"
+        className="lg:hidden fixed top-6 left-6 z-[60] p-3 bg-viper-deep border border-white/10 rounded-2xl text-white"
       >
         <Menu className="w-6 h-6" />
       </button>
@@ -72,59 +67,86 @@ export function Sidebar({ activeTab, onTabChange }: SidebarProps) {
 
       <aside 
         id="main-sidebar" 
-        className={`fixed left-4 top-4 bottom-4 w-20 hover:w-64 bg-viper-deep flex flex-col z-[70] border border-white/5 rounded-[2.5rem] shadow-2xl transition-all duration-500 ease-out group overflow-hidden ${
-          isOpen ? 'translate-x-0 w-64' : 'lg:translate-x-0 -translate-x-[calc(100%+2rem)]'
+        className={`fixed inset-y-0 left-0 w-72 bg-viper-deep flex flex-col z-[70] border-r border-white/5 transition-transform duration-500 ease-out lg:translate-x-0 ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="p-6 flex flex-col h-full">
-          <div className="flex items-center gap-4 mb-10 overflow-hidden w-full cursor-pointer" onClick={() => onTabChange('overview')}>
-            <div className="min-w-[48px] h-[48px] bg-gradient-to-br from-viper-purple to-viper-accent rounded-2xl flex items-center justify-center shadow-lg shadow-viper-purple/20">
+        <div className="p-8 flex flex-col h-full">
+          <div className="flex items-center gap-4 mb-12 px-4">
+            <div className="w-10 h-10 bg-white/5 rounded-xl border border-white/10 flex items-center justify-center group-hover:border-viper-blue/40 transition-colors">
               <Zap className="text-white w-6 h-6 fill-white" />
             </div>
-            <span className="text-xl font-bold tracking-tighter text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Wipe<span className="text-viper-accent">Pay</span></span>
+            <span className="text-xl font-black tracking-tight text-white uppercase italic">
+              SYNC<span className="text-viper-blue">Pay</span>
+            </span>
           </div>
 
-          <nav className="space-y-2 flex-1">
+          <nav className="flex-1 space-y-10 overflow-y-auto no-scrollbar pr-2">
             {SECTIONS.map((section, sIdx) => (
-              <div key={sIdx} className="space-y-1">
-                {section.title && (
-                  <p className="px-4 text-[10px] font-black text-gray-600 tracking-[0.2em] mb-4 opacity-0 group-hover:opacity-100 transition-opacity uppercase">{section.title}</p>
-                )}
-                {section.items.map((item, iIdx) => (
-                  <button
-                    key={iIdx}
-                    onClick={() => {
-                      onTabChange(item.id);
-                      setIsOpen(false);
-                    }}
-                    className={`w-full flex items-center gap-4 p-3.5 rounded-2xl text-sm font-semibold transition-all relative group/item ${
-                      activeTab === item.id 
-                        ? 'bg-viper-purple text-white shadow-xl shadow-viper-purple/20' 
-                        : 'text-gray-500 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    <item.icon className={`min-w-[20px] w-5 h-5 ${activeTab === item.id ? 'text-white' : 'group-hover/item:text-viper-accent'}`} />
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">{item.label}</span>
-                    {item.expandable && <ChevronRight className="ml-auto w-4 h-4 text-gray-600 group-hover:text-white transition-colors opacity-0 group-hover:opacity-100" />}
-                  </button>
-                ))}
+              <div key={sIdx} className="space-y-4">
+                <h4 className="text-[10px] font-black text-gray-700 uppercase tracking-[0.25em] px-4 font-mono">
+                  {section.title}
+                </h4>
+                <div className="space-y-0.5">
+                  {section.items.map((item, iIdx) => (
+                    <button
+                      key={iIdx}
+                      onClick={() => {
+                        onTabChange(item.id);
+                        setIsOpen(false);
+                      }}
+                      className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-black uppercase tracking-tighter transition-all relative group ${
+                        activeTab === item.id 
+                          ? 'bg-white/5 text-white border border-white/5 shadow-xl' 
+                          : 'text-gray-500 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      <item.icon className={`w-4 h-4 ${activeTab === item.id ? 'text-viper-blue' : 'text-gray-600 group-hover:text-viper-blue'} transition-colors`} />
+                      <span>{item.label}</span>
+                      
+                      {item.tag && (
+                        <span className="ml-auto bg-viper-blue text-[8px] font-black px-1.5 py-0.5 rounded uppercase text-white shadow-lg shadow-blue-500/20">
+                          {item.tag}
+                        </span>
+                      )}
+                      
+                      {item.liveTag && (
+                        <span className="ml-auto bg-viper-red text-[8px] font-black px-1.5 py-0.5 rounded uppercase text-white animate-pulse shadow-lg shadow-red-500/20">
+                          {item.liveTag}
+                        </span>
+                      )}
+                      
+                      {activeTab === item.id && (
+                        <motion.div layoutId="activeIndicator" className="absolute left-0 w-1 h-6 bg-viper-blue rounded-r-full shadow-[0_0_10px_#3B82F6]" />
+                      )}
+                    </button>
+                  ))}
+                </div>
               </div>
             ))}
           </nav>
 
-          <div className="mt-auto pt-6 border-t border-white/5 space-y-6">
-            <div className="flex items-center gap-4 overflow-hidden">
-              <div className="min-w-[40px] h-[40px] rounded-xl bg-viper-surface border border-white/10 flex items-center justify-center text-viper-accent font-black">
+          <div className="mt-auto pt-8 border-t border-white/5">
+            <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 group cursor-pointer hover:border-viper-purple/40 transition-all">
+              <div className="w-10 h-10 rounded-xl bg-viper-purple flex items-center justify-center text-white font-black shadow-lg shadow-viper-purple/20">
                 M
               </div>
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-                <p className="text-sm font-bold text-white leading-none mb-1">Modesto</p>
-                <p className="text-[10px] text-gray-500 font-medium">Owner Account</p>
+              <div className="flex-1 overflow-hidden">
+                <p className="text-xs font-bold text-white leading-none mb-1 uppercase tracking-tight">MODESTO</p>
+                <div className="flex items-center gap-2">
+                  <div className="w-1 h-1 rounded-full bg-green-500" />
+                  <span className="text-[10px] text-gray-500 font-bold uppercase truncate">Online</span>
+                </div>
               </div>
-              <button className="ml-auto text-gray-600 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100">
-                <LogOut className="w-4 h-4" />
-              </button>
+              <div className="bg-viper-purple text-[8px] font-black px-1.5 py-0.5 rounded uppercase text-white">
+                NOVO
+              </div>
             </div>
+            
+            <button className="w-full flex items-center gap-4 px-4 py-4 mt-4 text-gray-500 hover:text-white text-sm font-bold transition-colors">
+              <Code className="w-4 h-4" />
+              <span>Compactar</span>
+            </button>
           </div>
         </div>
       </aside>

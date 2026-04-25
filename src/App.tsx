@@ -17,17 +17,31 @@ import { AnalyticsCharts } from './components/AnalyticsCharts';
 import { PixStats } from './components/PixStats';
 import { RecentActivity } from './components/RecentActivity';
 import { SellersList } from './components/SellersList';
+import { Banner } from './components/Banner';
+import { ConversionDonut } from './components/ConversionDonut';
+import { RewardsProgress } from './components/RewardsProgress';
+import { ActivityList } from './components/ActivityList';
 import { 
   DollarSign, 
   CreditCard,
-  ShoppingCart, 
+  ShoppingBag,
   Zap,
   TrendingUp,
   Activity,
   LayoutDashboard,
   Trophy,
-  Users
+  Users,
+  ShieldCheck,
+  Briefcase,
+  Globe,
+  Server,
+  ArrowUpRight,
+  Search,
+  Calendar,
+  Headphones,
+  Info
 } from 'lucide-react';
+import { MOCK_MERCHANTS } from './types';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -36,87 +50,317 @@ export default function App() {
     <div id="app-container" className="min-h-screen bg-viper-black text-white flex select-none">
       <Sidebar activeTab={activeTab} onTabChange={setActiveTab} />
 
-      <main className="flex-1 lg:ml-24 min-h-screen flex flex-col overflow-hidden">
-        <DashboardHeader />
-
-        <div className="p-4 md:p-10 space-y-8 max-w-[1700px] mx-auto w-full">
+      <main className="flex-1 lg:ml-72 min-h-screen flex flex-col bg-viper-black overflow-x-hidden">
+        <div className="p-8 pb-32 space-y-8 max-w-[1700px] mx-auto w-full">
           {activeTab === 'overview' ? (
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="space-y-8"
+            >
+              <Banner />
+
+              {/* Merge Header from Image 2 */}
+              <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-8 mb-4">
+                <div className="space-y-1">
+                  <h1 className="text-3xl font-black text-white tracking-tight flex items-center gap-3">
+                    Bom dia, <span className="text-viper-red">Modesto</span>
+                  </h1>
+                  <p className="text-[10px] font-black text-gray-600 uppercase tracking-[0.2em]">Acompanhe suas métricas</p>
+                </div>
+
+                <div className="flex-1 max-w-xl mx-auto xl:mx-0">
+                  <div className="flex justify-between items-center mb-2 px-2">
+                    <span className="text-[10px] font-black text-gray-400 uppercase">Jornada &rarr; R$ 1k</span>
+                    <span className="text-[10px] font-black text-white uppercase"><span className="text-gray-500">R$ 110,45</span> / R$ 1k (11%)</span>
+                  </div>
+                  <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+                    <motion.div 
+                      initial={{ width: 0 }}
+                      animate={{ width: '11%' }}
+                      className="h-full bg-viper-red status-glow-red"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 bg-viper-deep/40 border border-white/5 p-2 rounded-2xl">
+                   <div className="flex gap-1">
+                      {['Hoje', 'Ontem', '7 dias', '30 dias', 'Total'].map((range) => (
+                        <button 
+                          key={range}
+                          className={`px-4 py-2 text-[10px] font-black uppercase rounded-xl transition-all ${
+                            range === 'Hoje' ? 'bg-white/10 text-white' : 'text-gray-600 hover:text-white'
+                          }`}
+                        >
+                          {range}
+                        </button>
+                      ))}
+                   </div>
+                   <div className="w-[1px] h-4 bg-white/10 mx-2" />
+                   <div className="flex items-center gap-2 px-3 text-gray-500">
+                     <Calendar className="w-3 h-3" />
+                     <span className="text-[9px] font-black">25 abr. 2026 - 25 abr. 2026</span>
+                   </div>
+                </div>
+              </div>
+
+              {/* Stat Cards blend */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="sync-card min-h-[160px] flex flex-col justify-between group">
+                  <div className="flex justify-between items-center">
+                    <p className="text-[10px] font-black text-gray-600 uppercase tracking-widest">Receita Bruta</p>
+                    <DollarSign className="w-4 h-4 text-gray-700 group-hover:text-viper-blue transition-colors" />
+                  </div>
+                  <h3 className="text-3xl font-black text-white tracking-tighter">R$ 132,48</h3>
+                  <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">N/A vs mês anterior</p>
+                </div>
+                <div className="sync-card min-h-[160px] flex flex-col justify-between group">
+                  <div className="flex justify-between items-center">
+                    <p className="text-[10px] font-black text-gray-600 uppercase tracking-widest">Ticket Médio</p>
+                    <Info className="w-4 h-4 text-gray-700 group-hover:text-viper-blue transition-colors" />
+                  </div>
+                  <h3 className="text-3xl font-black text-white tracking-tighter">R$ 18,93</h3>
+                  <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">N/A vs mês anterior</p>
+                </div>
+                <div className="sync-card min-h-[160px] flex flex-col justify-between group border-viper-blue/20">
+                  <div className="flex justify-between items-center">
+                    <p className="text-[10px] font-black text-gray-600 uppercase tracking-widest">Pix Pagos</p>
+                    <div className="w-1.5 h-1.5 rounded-full bg-viper-blue animate-pulse" />
+                  </div>
+                  <h3 className="text-3xl font-black text-white tracking-tighter">7</h3>
+                  <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">N/A vs mês anterior</p>
+                </div>
+                <div className="sync-card min-h-[160px] flex flex-col justify-between group border-viper-red/20 shadow-lg shadow-red-500/5">
+                  <div className="flex justify-between items-center">
+                    <p className="text-[10px] font-black text-gray-600 uppercase tracking-widest">Vendas Hoje</p>
+                    <ShoppingBag className="w-4 h-4 text-viper-red/40 group-hover:text-viper-red transition-colors" />
+                  </div>
+                  <h3 className="text-3xl font-black text-white tracking-tighter">R$ 132,00</h3>
+                  <p className="text-[10px] font-bold text-viper-red uppercase tracking-widest">R$ 110,45 líquido</p>
+                </div>
+              </div>
+
+              {/* Main Content Areas */}
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                <div className="xl:col-span-2 space-y-6">
+                  {/* Revenue Chart from Image 2 but Blue theme from Image 1 */}
+                  <div className="sync-card min-h-[500px] flex flex-col relative overflow-hidden">
+                    <div className="absolute top-0 right-0 p-8">
+                       <div className="flex items-center gap-2">
+                         <div className="w-2 h-2 rounded-full bg-viper-blue" />
+                         <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">Receita <span className="text-white">R$ 132,48</span></span>
+                       </div>
+                    </div>
+                    
+                    <div className="mb-12">
+                      <h3 className="text-xl font-black text-white italic">Evolução de Hoje</h3>
+                      <p className="text-[10px] font-black text-gray-600 uppercase tracking-widest mt-1">25 de abr.</p>
+                    </div>
+
+                    <div className="flex-1 w-full min-h-[350px]">
+                      <AnalyticsCharts />
+                    </div>
+                  </div>
+
+                  {/* Horizontal Atividade List from Image 2 */}
+                  <ActivityList />
+                </div>
+
+                <div className="space-y-6">
+                  {/* Conversion Donut from Image 1 */}
+                  <ConversionDonut />
+                  
+                  {/* Progress & Health from Image 1 & 2 */}
+                  <div className="space-y-6">
+                    <RewardsProgress />
+                    
+                    <div className="sync-card border-viper-blue/20">
+                      <div className="flex items-center gap-4 mb-6">
+                        <div className="w-10 h-10 bg-viper-blue/10 rounded-xl flex items-center justify-center">
+                           <Trophy className="w-5 h-5 text-viper-blue" />
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-black text-gray-600 uppercase tracking-widest">Rank Abril</p>
+                          <h4 className="text-sm font-black text-white">Top 5 Vendedores</h4>
+                        </div>
+                        <button className="ml-auto text-[10px] font-black text-gray-500 uppercase hover:text-white transition-colors underline decoration-viper-blue underline-offset-4">Ver todos</button>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        {[
+                          { name: 'ARTHUR E VINI F... ', amount: 'R$ 371,6k', tag: 'ELITE' },
+                          { name: 'jose escalador de...', amount: 'R$ 210,9k', tag: 'ELITE' },
+                        ].map((seller, idx) => (
+                          <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5">
+                            <div className="flex items-center gap-3">
+                              <div className="w-8 h-8 rounded-lg bg-viper-deep flex items-center justify-center text-[10px] font-black text-viper-accent ring-1 ring-white/10 uppercase">
+                                {seller.name.substring(0, 2)}
+                              </div>
+                              <div>
+                                <p className="text-xs font-bold text-white uppercase tracking-tighter truncate max-w-[100px]">{seller.name}</p>
+                                <p className="text-[9px] font-black text-viper-accent uppercase tracking-widest">{seller.tag}</p>
+                              </div>
+                            </div>
+                            <span className="text-xs font-black text-white font-mono">{seller.amount}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ) : activeTab === 'admin' ? (
             <motion.div 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className="space-y-8"
             >
-              <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-                <div className="xl:col-span-8 space-y-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h1 className="text-4xl font-black text-white tracking-tighter mb-2">
-                        Central de <span className="text-viper-accent italic">Comando</span>
-                      </h1>
-                      <div className="flex items-center gap-3">
-                        <span className="glass-tag">Operacional</span>
-                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Carga do Sistema: 12%</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <StatCard 
-                      label="RECEITA BRUTA" 
-                      value="R$ 29,85" 
-                      trend={12.5}
-                      subtext="Crescimento líquido"
-                      icon={DollarSign}
-                    />
-                    <StatCard 
-                      label="TRÁFEGO" 
-                      value="148" 
-                      trend={4.2}
-                      subtext="Sessões ativas agora"
-                      icon={Activity}
-                    />
-                    <StatCard 
-                      label="VENDAS HOJE" 
-                      value="2 Unidades" 
-                      trend={100}
-                      subtext="Processadas com sucesso"
-                      icon={CreditCard}
-                    />
-                  </div>
-
-                  <div className="bento-card !p-0">
-                    <div className="p-8 border-b border-white/5 flex items-center justify-between">
-                      <div>
-                        <h3 className="text-lg font-black text-white tracking-tight">Fluxo de Performance</h3>
-                        <p className="text-[10px] font-bold text-gray-600 uppercase tracking-[0.2em] mt-1">DADOS EM TEMPO REAL</p>
-                      </div>
-                    </div>
-                    <div className="p-4">
-                      <AnalyticsCharts />
-                    </div>
-                  </div>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                  <h1 className="text-4xl font-black text-white tracking-tighter mb-2">
+                    Painel do <span className="text-viper-blue italic">Administrador</span>
+                  </h1>
+                  <p className="text-gray-500 font-medium max-w-md">Controle global da infraestrutura WipePay, monitoramento de parceiros e liquidações.</p>
                 </div>
-
-                <div className="xl:col-span-4 space-y-6">
-                  <PixStats />
-                  <div className="bento-card">
-                    <div className="flex items-center justify-between mb-6">
-                      <h3 className="text-sm font-black text-white tracking-widest uppercase italic">Histórico Vivo</h3>
-                      <TrendingUp className="w-4 h-4 text-viper-accent" />
-                    </div>
-                    <RecentActivity />
+                <div className="flex gap-3">
+                  <div className="glass-panel px-4 py-2 flex items-center gap-3">
+                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                    <span className="text-[10px] font-black text-white uppercase tracking-widest">Servidores Online</span>
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-20">
-                <SellersList />
-                <div className="bento-card bg-gradient-to-br from-viper-surface to-viper-deep/40 border-white/5 p-10 flex flex-col items-center justify-center text-center">
-                  <div className="w-20 h-20 bg-viper-accent/10 rounded-full flex items-center justify-center mb-6">
-                    <TrendingUp className="w-8 h-8 text-viper-accent" />
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                <StatCard 
+                  label="VOLUME PLATAFORMA" 
+                  value="R$ 4.8M" 
+                  trend={24.8} 
+                  icon={Briefcase} 
+                  subtext="Total processado (30d)"
+                />
+                <StatCard 
+                  label="TAXAS COLETADAS" 
+                  value="R$ 142K" 
+                  trend={18.2} 
+                  icon={DollarSign} 
+                  subtext="Lucro bruto plataforma"
+                />
+                <StatCard 
+                  label="MERCHANTS ATIVOS" 
+                  value="842" 
+                  trend={5.4} 
+                  icon={Users} 
+                  subtext="+12 novas adesões hoje"
+                />
+                <StatCard 
+                  label="SAÚDE API" 
+                  value="99.99%" 
+                  trend={0.01} 
+                  icon={Server} 
+                  subtext="Latência média 42ms"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                <div className="xl:col-span-2 bento-card overflow-hidden !p-0">
+                  <div className="p-8 border-b border-white/5 flex items-center justify-between">
+                    <div>
+                      <h3 className="text-lg font-black text-white tracking-tight">Performance dos Merchants</h3>
+                      <p className="text-[10px] font-bold text-gray-600 uppercase tracking-[0.2em] mt-1">TOP 5 POR VOLUME</p>
+                    </div>
+                    <div className="relative">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600" />
+                      <input 
+                        type="text" 
+                        placeholder="Buscar ID..." 
+                        className="bg-black/40 border border-white/5 rounded-xl py-2 pl-10 pr-4 text-xs focus:border-viper-purple outline-none transition-all"
+                      />
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-black text-white mb-2">Análise de IA</h3>
-                  <p className="text-sm text-gray-500 max-w-xs">Seu volume de vendas subiu 15% em relação à última hora. Mantenha o fluxo!</p>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left">
+                      <thead>
+                        <tr className="bg-white/[0.02] text-[10px] font-black text-gray-600 uppercase tracking-widest">
+                          <th className="px-8 py-4">Merchant</th>
+                          <th className="px-8 py-4">Status</th>
+                          <th className="px-8 py-4">Volume (BRL)</th>
+                          <th className="px-8 py-4">Transações</th>
+                          <th className="px-8 py-4">Ações</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/5">
+                        {MOCK_MERCHANTS.map((merchant) => (
+                          <tr key={merchant.id} className="hover:bg-white/[0.02] transition-colors group">
+                            <td className="px-8 py-4 whitespace-nowrap">
+                              <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-xl bg-viper-deep border border-white/10 flex items-center justify-center text-viper-accent font-black">
+                                  {merchant.name[0]}
+                                </div>
+                                <div>
+                                  <p className="text-sm font-bold text-white leading-none mb-1">{merchant.name}</p>
+                                  <p className="text-[10px] text-gray-500 font-medium">{merchant.email}</p>
+                                </div>
+                              </div>
+                            </td>
+                            <td className="px-8 py-4">
+                              <span className={`text-[10px] font-black uppercase px-2 py-1 rounded-md ${
+                                merchant.status === 'active' ? 'bg-green-500/10 text-green-400' :
+                                merchant.status === 'pending' ? 'bg-yellow-500/10 text-yellow-400' :
+                                'bg-red-500/10 text-red-400'
+                              }`}>
+                                {merchant.status}
+                              </span>
+                            </td>
+                            <td className="px-8 py-4 font-mono text-sm font-black text-white">
+                              {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(merchant.volume)}
+                            </td>
+                            <td className="px-8 py-4 text-sm text-gray-400 font-medium">
+                              {merchant.transactions}
+                            </td>
+                            <td className="px-8 py-4">
+                              <button className="p-2 hover:bg-white/10 rounded-lg transition-colors">
+                                <ArrowUpRight className="w-4 h-4 text-viper-accent" />
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  <div className="bento-card">
+                    <h3 className="text-sm font-black text-white tracking-widest uppercase italic mb-6">Status da Rede</h3>
+                    <div className="space-y-4">
+                      {[
+                        { label: 'Gateway PIX', status: 'Online', delay: '12ms' },
+                        { label: 'Cloud Payments', status: 'Online', delay: '48ms' },
+                        { label: 'Auth Service', status: 'Online', delay: '3ms' },
+                        { label: 'Webhooks Resolver', status: 'Online', delay: '156ms' },
+                      ].map((service, idx) => (
+                        <div key={idx} className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/5">
+                          <div className="flex items-center gap-3">
+                            <Globe className="w-4 h-4 text-viper-accent" />
+                            <span className="text-xs font-bold text-gray-400">{service.label}</span>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <span className="text-[10px] font-mono text-viper-purple">{service.delay}</span>
+                            <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bento-card border-viper-purple/20 bg-gradient-to-tr from-viper-surface to-viper-purple/5">
+                    <h3 className="text-sm font-black text-white tracking-widest uppercase italic mb-4">Ação Necessária</h3>
+                    <p className="text-xs text-gray-400 mb-6 font-medium">Há <span className="text-white font-bold">14 solicitações</span> de saque pendentes de revisão manual no cluster financeiro.</p>
+                    <button className="w-full py-4 bg-viper-purple text-white font-black rounded-2xl shadow-lg shadow-viper-purple/20 hover:scale-[1.02] transition-all">
+                      Abrir Fila de Clearing
+                    </button>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -259,6 +503,11 @@ export default function App() {
             </motion.div>
           )}
         </div>
+
+        {/* Floating Support Button */}
+        <button className="fixed bottom-8 right-8 w-14 h-14 bg-viper-purple text-white rounded-full shadow-2xl shadow-viper-purple/30 flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+          <Headphones className="w-6 h-6" />
+        </button>
       </main>
     </div>
   );
